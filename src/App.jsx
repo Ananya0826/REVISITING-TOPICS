@@ -1,26 +1,18 @@
-import React,{useEffect, useState} from 'react'
-import axios from 'axios'
+import React, { useContext } from 'react'
+import Header from './components/Header'
+import Section from './components/Section'
+import Footer from './components/Footer'
+import { DataContext } from './context/UserContext'
 const App = () => {
-  const [data, setData] = React.useState([])
-  const getData=async()=>{
-    const response=await axios.get('https://picsum.photos/v2/list')
-    setData(response.data)
-    console.log(data);
-  }
-  useEffect(()=>{
-    getData()
-  },[])
+  const data=useContext(DataContext)
+  //hook
+  console.log(data);
   return (
-    <div className='p-10'>
-      
-      <div className='p-5 mt-5 bg-gray-950 text-white'>
-        {data.map(function(elem,idx){
-          return <div key={idx} className='bg-gray-50 text-black flex-items-center justify-between px-7 py-6 w-full rounded-xl mb-3'>
-            <img className='h-40' src={elem.download_url} alt="" />
-            <h1>{elem.author}</h1>
-          </div>
-        })}
-      </div>
+    <div>
+      <h1>This is App.js</h1>
+      <Header/>
+      <Section/>
+      <Footer/>
     </div>
   )
 }
